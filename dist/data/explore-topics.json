@@ -1,0 +1,88 @@
+{
+  "works": {
+    "01-02": {
+      "display": {
+        "historicalPeriod": "에도"
+      },
+      "search": {
+        "styles": [
+          "우키요에",
+          "ukiyo-e"
+        ],
+        "techniques": [
+          "다색 목판화",
+          "color woodblock print"
+        ]
+      },
+      "searchSources": [
+        "https://www.metmuseum.org/art/collection/search/56915"
+      ]
+    },
+    "02-22": {
+      "display": {
+        "historicalPeriod": "조선"
+      }
+    },
+    "04-24": {
+      "display": {
+        "movement": "초현실주의"
+      },
+      "search": {
+        "movements": [
+          "초현실주의",
+          "Surrealism"
+        ]
+      }
+    },
+    "06-24": {
+      "display": {
+        "movement": "초현실주의"
+      },
+      "search": {
+        "movements": [
+          "초현실주의",
+          "Surrealism"
+        ]
+      }
+    },
+    "04-10": {
+      "search": {
+        "movements": [
+          "단색화",
+          "Dansaekhwa"
+        ]
+      },
+      "searchSources": [
+        "https://parkseobomuseum.org/exhibition"
+      ]
+    },
+    "06-22": {
+      "search": {
+        "movements": [
+          "인상주의",
+          "Impressionism"
+        ]
+      },
+      "searchSources": [
+        "https://www.marmottan.fr/notice/4014/",
+        "https://www.marmottan.fr/le-musee/historique/"
+      ]
+    },
+    "07-19": {
+      "search": {
+        "movements": [
+          "팝아트",
+          "Pop art"
+        ]
+      },
+      "searchSources": [
+        "https://www.moma.org/collection/works/79809"
+      ]
+    },
+    "06-08": {
+      "display": {
+        "historicalPeriod": "에도 시대"
+      }
+    }
+  }
+}

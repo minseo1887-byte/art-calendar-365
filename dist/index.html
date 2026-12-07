@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F9FAFC">
+  <title>ART CALENDAR 365+1 · 오늘의 미술 · 비공개 원고 검토</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <img id="brand-mark" data-logo-src="" alt="" hidden>
+      <div class="brand-text"><span>ART CALENDAR <b>365+1</b></span><small>오늘의 미술</small></div>
+    </div>
+    <button id="today" class="today" type="button">오늘의 작품 <span aria-hidden="true">↗</span></button>
+  </header>
+  <main>
+    <nav class="view-switch" aria-label="탐색 모드">
+      <button id="calendar-mode" type="button" aria-pressed="true">월간 달력</button>
+      <button id="results-mode" type="button" aria-pressed="false">전체 작품 검색</button>
+    </nav>
+    <nav class="months" aria-label="월 선택" id="months"></nav>
+    <div class="explore" role="search" aria-label="작품 검색과 필터">
+      <div class="query-group">
+        <input id="work-search" name="query" type="search" aria-label="작품 검색" placeholder="작가·작품·주제·키워드">
+        <button id="clear-query" class="icon-button" type="button" title="검색어 지우기" aria-label="검색어 지우기" hidden>×</button>
+      </div>
+      <select id="filter-media" aria-label="분야·매체"><option value="">분야·매체 전체</option></select>
+      <select id="filter-century" aria-label="제작 세기"><option value="">제작 세기 전체</option></select>
+      <select id="filter-region" aria-label="지역·문화권"><option value="">지역 전체</option></select>
+      <button id="clear-filters" class="icon-button" type="button" title="필터 초기화" aria-label="필터 초기화">↻</button>
+      <button id="resume-detail" type="button" hidden>이전 감상으로 돌아가기</button>
+      <p id="search-state" class="search-state" role="status"></p>
+    </div>
+    <section id="month-view" aria-labelledby="month-title">
+      <div class="month-header">
+        <div>
+          <p class="edition"><span id="edition-year"></span> <span aria-hidden="true">/</span> 미술 달력</p>
+          <h1 id="month-title"></h1>
+          <p id="month-theme"></p>
+        </div>
+        <div class="calendar-controls">
+          <label class="year-label">표시 연도 <input id="year" type="number" min="1" max="9999" required></label>
+          <div class="arrows">
+            <button id="prev-month" type="button" aria-label="이전 달">←</button>
+            <button id="next-month" type="button" aria-label="다음 달">→</button>
+          </div>
+        </div>
+      </div>
+      <div class="week" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+      <div class="calendar" id="calendar"></div>
+    </section>
+    <section id="results-view" aria-labelledby="results-title" hidden>
+      <div class="results-header">
+        <h1 id="results-title">전체 작품</h1>
+      </div>
+      <p id="results-empty" hidden>조건에 맞는 작품이 없습니다. 검색어를 바꾸거나 조건을 초기화해 보세요.</p>
+      <div id="results-grid" class="results-grid"></div>
+    </section>
+    <footer id="month-footer">
+      <p>권리 미확인 도판은 자리표시자로 표시됩니다.</p>
+    </footer>
+  </main>
+  <dialog id="detail" aria-labelledby="work-title">
+    <div class="dialog-bar">
+      <div class="arrows"><button id="back-detail" type="button" aria-label="이전 작품으로 돌아가기" title="이전 작품으로 돌아가기" hidden>↩</button><button id="prev-day" type="button" aria-label="전날 작품">←</button><button id="next-day" type="button" aria-label="다음 날 작품">→</button></div>
+      <div class="dialog-heading" data-window-edge="move" aria-live="polite">
+        <p id="detail-scope" hidden></p>
+        <p id="detail-date"></p>
+      </div>
+      <div class="arrows dialog-actions">
+        <button id="reset-detail-window" type="button" title="팝업 위치와 크기 초기화" aria-label="팝업 위치와 크기 초기화">⟲</button>
+        <button id="close-detail" type="button" aria-label="작품 상세 닫기">×</button>
+      </div>
+    </div>
+    <div id="detail-body"></div>
+    <span class="resize-grip" data-window-edge="n" aria-hidden="true"></span>
+    <span class="resize-grip" data-window-edge="s" aria-hidden="true"></span>
+    <span class="resize-grip" data-window-edge="e" aria-hidden="true"></span>
+    <span class="resize-grip" data-window-edge="w" aria-hidden="true"></span>
+    <span class="resize-grip" data-window-edge="nw" aria-hidden="true"></span>
+    <span class="resize-grip" data-window-edge="ne" aria-hidden="true"></span>
+    <span class="resize-grip" data-window-edge="sw" aria-hidden="true"></span>
+    <span class="resize-grip" data-window-edge="se" aria-hidden="true"></span>
+  </dialog>
+</body>
+</html>

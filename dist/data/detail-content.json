@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "works": [
+    {
+      "dateKey": "01-01",
+      "intro": "새해에는 자화상으로 나를 바라보는 시선을 살펴봅니다. 얼굴을 있는 그대로 그리면 어떤 성격이 드러날까?",
+      "viewKeywords": [
+        {"label": "시선", "text": "눈빛을 살펴보고 그 인상을 만드는 부분을 찾아보세요."},
+        {"label": "표정", "text": "눈썹과 입술 중 어느 쪽에 먼저 눈길이 가는지 살펴보세요."}
+      ],
+      "reflection": {"type": "compare", "question": "두 자화상에서 작가가 자신을 보여 주는 방식은 어떻게 다를까?"},
+      "relatedArtworks": [{"dateKey": "03-08"}]
+    },
+    {
+      "dateKey": "01-02",
+      "intro": "겨울 눈 풍경의 고요함을 떠올리며 작품을 봅니다. 하얀 눈 속에서 사람의 발걸음이 들리는 듯한 까닭은?",
+      "viewKeywords": [
+        {"label": "색채", "text": "눈이 덮인 곳과 그 주변에서 서로 다른 밝기를 찾아보세요."},
+        {"label": "움직임", "text": "인물의 발걸음을 짐작하게 하는 부분을 살펴보세요."}
+      ],
+      "reflection": {"type": "personal", "question": "내가 걸었던 조용한 길을 떠올린다면 그림 속 어느 곳에 서 보고 싶을까?"},
+      "creativeIdea": {"useOriginalActivity": true}
+    },
+    {
+      "dateKey": "01-03",
+      "intro": "새해의 새로운 시도를 떠올리며 그림을 그리는 기계를 살펴봅니다. 기계가 마음대로 선을 그리면 만든 사람은 누구일까?",
+      "viewKeywords": [
+        {"label": "선", "text": "선이 어떤 방향으로 이어질지 상상해 보세요."},
+        {"label": "움직임", "text": "선의 모양을 바꿀 수 있는 움직임을 하나 떠올려 보세요."}
+      ],
+      "moreInfo": {"text": "퐁피두 센터의 작품 자료에서 작품의 제작 정보와 전시 자료를 더 살펴볼 수 있습니다.", "source": "https://www.centrepompidou.fr/en/ressources/oeuvre/cAnpg6p"},
+      "reflection": {"type": "think", "question": "같은 기계를 두 사람이 사용하면 결과도 같을까? 같거나 달라질 조건을 생각해 보자."},
+      "creativeIdea": {"useOriginalActivity": true}
+    },
+    {
+      "dateKey": "03-08",
+      "intro": "국제 여성의 날에 그림을 그리는 화가의 자화상을 봅니다. 화가가 붓을 든 자신의 모습을 직접 그린 까닭은?",
+      "viewKeywords": [
+        {"label": "자세", "text": "붓을 든 손과 몸이 각각 어느 방향을 향하는지 살펴보세요."},
+        {"label": "구도", "text": "화면에서 손과 얼굴이 놓인 위치를 비교해 보세요."}
+      ],
+      "reflection": {"type": "compare", "question": "윤두서의 자화상과 비교하면 무엇을 하고 있는 사람인지 짐작하게 하는 단서가 어떻게 다를까?"},
+      "relatedArtworks": [{"dateKey": "01-01"}],
+      "creativeIdea": {"useOriginalActivity": true}
+    }
+  ]
+}

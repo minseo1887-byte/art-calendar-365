@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "작품 상세 편집 데이터",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "works"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "works": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/work"
+      }
+    }
+  },
+  "$defs": {
+    "dateKey": {
+      "type": "string",
+      "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "work": {
+      "type": "object",
+      "required": [
+        "dateKey"
+      ],
+      "properties": {
+        "dateKey": {
+          "$ref": "#/$defs/dateKey"
+        },
+        "intro": {
+          "$ref": "#/$defs/text"
+        },
+        "artworkInfo": {
+          "description": "팝업 기본 정보 표시만 보완합니다. 검색·달력 원본은 변경되지 않습니다.",
+          "type": "object",
+          "properties": {
+            "year": {
+              "type": "integer"
+            },
+            "productionLabel": {
+              "type": "string"
+            },
+            "medium": {
+              "type": "string"
+            },
+            "materials": {
+              "type": "string"
+            },
+            "region": {
+              "type": "string"
+            },
+            "movement": {
+              "type": "string"
+            },
+            "historicalPeriod": {
+              "type": "string"
+            },
+            "artist": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "originalTitle": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          }
+        },
+        "viewKeywords": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "text"
+            ],
+            "properties": {
+              "label": {
+                "$ref": "#/$defs/text"
+              },
+              "text": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        "moreInfo": {
+          "type": "object",
+          "required": [
+            "text"
+          ],
+          "properties": {
+            "text": {
+              "$ref": "#/$defs/text"
+            },
+            "source": {
+              "type": "string",
+              "format": "uri"
+            },
+            "title": {
+              "type": "string"
+            }
+          }
+        },
+        "reflection": {
+          "type": "object",
+          "required": [
+            "question"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "think",
+                "personal",
+                "compare"
+              ]
+            },
+            "question": {
+              "$ref": "#/$defs/text"
+            }
+          }
+        },
+        "relatedArtworks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "dateKey"
+            ],
+            "properties": {
+              "dateKey": {
+                "$ref": "#/$defs/dateKey"
+              },
+              "label": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "creativeIdea": {
+          "oneOf": [
+            {
+              "type": "object",
+              "required": [
+                "text"
+              ],
+              "properties": {
+                "text": {
+                  "$ref": "#/$defs/text"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "useOriginalActivity"
+              ],
+              "properties": {
+                "useOriginalActivity": {
+                  "const": true
+                }
+              }
+            },
+            {
+              "type": "object",
+              "required": [
+                "title",
+                "steps"
+              ],
+              "properties": {
+                "title": {
+                  "$ref": "#/$defs/text"
+                },
+                "steps": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "$ref": "#/$defs/text"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

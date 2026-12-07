@@ -1,0 +1,177 @@
+{
+  "01-02": {
+    "endYear": 1834,
+    "source": "https://www.metmuseum.org/art/collection/search/56915",
+    "sourceText": "1833–34",
+    "startYear": 1833
+  },
+  "01-03": {
+    "source": "https://www.centrepompidou.fr/en/ressources/oeuvre/cAnpg6p",
+    "sourceText": "1959",
+    "startYear": 1959
+  },
+  "01-04": {
+    "ongoing": true,
+    "source": "https://collection.qagoma.qld.gov.au/objects/18336",
+    "sourceText": "2002–present",
+    "startYear": 2002
+  },
+  "01-05": {
+    "approximate": true,
+    "source": "https://encykorea.aks.ac.kr/Article/E0056663",
+    "sourceText": "12세기 전반"
+  },
+  "01-06": {
+    "source": "https://www.nga.gov/artworks/206147-horse-motion",
+    "sourceText": "1878",
+    "startYear": 1878
+  },
+  "01-09": {
+    "source": "https://www.metmuseum.org/art/collection/search/356497",
+    "sourceText": "1515",
+    "startYear": 1515
+  },
+  "01-19": {
+    "approximate": true,
+    "source": "https://www.mauritshuis.nl/ontdek-collectie/kunstwerken/670-meisje-met-de-parel",
+    "sourceText": "c. 1665",
+    "startYear": 1665
+  },
+  "01-27": {
+    "category": "prehistory",
+    "source": "https://histoiredesarts.culture.gouv.fr/Toutes-les-ressources/Panorama-de-l-art/Grotte-de-Lascaux-salle-des-taureaux",
+    "sourceText": "Paléolithique supérieur"
+  },
+  "01-28": {
+    "source": "https://www.nga.gov/stories/articles/energy-and-motion-jackson-pollocks-number-1-1950-lavender-mist",
+    "sourceText": "1950",
+    "startYear": 1950
+  },
+  "02-03": {
+    "endYear": 1991,
+    "source": "https://www.xubing.com/en/work/details/206?classID=2&type=class",
+    "sourceText": "1987－1991",
+    "startYear": 1987
+  },
+  "02-07": {
+    "source": "https://www.moma.org/collection/works/79277",
+    "sourceText": "1910",
+    "startYear": 1910
+  },
+  "02-29": {
+    "source": "https://www.moma.org/collection/works/79018",
+    "sourceText": "1931",
+    "startYear": 1931
+  },
+  "03-08": {
+    "approximate": true,
+    "endYear": 1639,
+    "source": "https://www.rct.uk/collection/stories/women-artists/self-portrait-as-the-allegory-of-painting-la-pittura",
+    "sourceText": "c.1638-9",
+    "startYear": 1638
+  },
+  "03-30": {
+    "source": "https://www.moma.org/collection/works/79802",
+    "sourceText": "Saint Rémy, June 1889",
+    "startYear": 1889
+  },
+  "05-30": {
+    "source": "https://www.chihuly.com/life/timeline",
+    "sourceText": "1998",
+    "startYear": 1998
+  },
+  "06-08": {
+    "approximate": true,
+    "endYear": 1832,
+    "source": "https://www.metmuseum.org/art/collection/search/56353",
+    "sourceText": "ca. 1830–32",
+    "startYear": 1830
+  },
+  "06-22": {
+    "source": "https://www.marmottan.fr/notice/4014/",
+    "sourceText": "1872",
+    "startYear": 1872
+  },
+  "07-04": {
+    "source": "https://i-ac.eu/en/collection/195_divisor-LYGIA-PAPE-1968",
+    "sourceText": "1968",
+    "startYear": 1968
+  },
+  "07-07": {
+    "endYear": 1983,
+    "source": "https://americanart.si.edu/person/9468/christo",
+    "sourceText": "1980–1983",
+    "startYear": 1980
+  },
+  "07-10": {
+    "source": "https://pro.guggenheim-bilbao.eus/en/the-collection/works/fog-sculpture-08025-f-o-g",
+    "sourceText": "1998",
+    "startYear": 1998
+  },
+  "07-12": {
+    "approximate": true,
+    "source": "https://www.britishmuseum.org/sites/default/files/2025-08/Nebamun_tomb_paintings_teacher_notes.pdf",
+    "sourceText": "Around 1350 BC",
+    "startYear": -1350
+  },
+  "07-19": {
+    "source": "https://www.moma.org/collection/works/79809",
+    "sourceText": "1962",
+    "startYear": 1962
+  },
+  "08-04": {
+    "source": "https://www.kanazawa21.jp/data_list.php?d=7&g=30&lng=e",
+    "sourceText": "2004",
+    "startYear": 2004
+  },
+  "08-16": {
+    "source": "https://americanart.si.edu/artwork/soundsuit-80565",
+    "sourceText": "2009",
+    "startYear": 2009
+  },
+  "08-17": {
+    "source": "https://studiotomassaraceno.org/in-orbit/",
+    "sourceText": "2013",
+    "startYear": 2013
+  },
+  "08-29": {
+    "source": "https://tatsuomiyajima.com/work-projects/sea-of-time98/",
+    "sourceText": "1998",
+    "startYear": 1998
+  },
+  "09-21": {
+    "source": "https://guernica.museoreinasofia.es/en/exposiciones/permanent-collection-museo-nacional-centro-de-arte-reina-sofia-5399",
+    "sourceText": "1937",
+    "startYear": 1937
+  },
+  "10-05": {
+    "alternateSource": "https://www.nationalgalleries.org/art-and-artists/5676",
+    "centuries": [
+      17
+    ],
+    "reviewNote": "동일 작가의 유사 제목 작품이 있어 소장처·판본 확인 필요. 두 후보의 제작 세기는 동일.",
+    "source": "https://onlinecollection.nationalgallery.ie/objects/6283/the-village-school",
+    "sourceText": "c.1665 / About 1670"
+  },
+  "10-25": {
+    "source": "https://www.moma.org/collection/works/79766",
+    "sourceText": "Paris, June-July 1907",
+    "startYear": 1907
+  },
+  "12-15": {
+    "source": "https://www.nevadaart.org/finding-aids/ugo-rondinone-seven-magic-mountains/",
+    "sourceText": "2016",
+    "startYear": 2016
+  },
+  "12-19": {
+    "source": "https://www.artfund.org/our-purpose/art-funded-by-you/concert-for-anarchy",
+    "sourceText": "1990",
+    "startYear": 1990
+  },
+  "12-26": {
+    "approximate": true,
+    "source": "https://www.rijksmuseum.nl/en/story/milkmaid-vermeer",
+    "sourceText": "c. 1660",
+    "startYear": 1660
+  }
+}

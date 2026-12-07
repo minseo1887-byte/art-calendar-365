@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "works": [
+    {
+      "workId": "ART-0102",
+      "dateKey": "01-02",
+      "image": {
+        "status": "approved",
+        "source": "https://upload.wikimedia.org/wikipedia/commons/6/6d/%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BA%94%E5%8D%81%E4%B8%89%E6%AC%A1%E4%B9%8B%E5%86%85_%E8%92%B2%E5%8E%9F_%E5%A4%9C%E3%81%AE%E9%9B%AA-Evening_Snow_at_Kanbara%2C_from_the_series_%22Fifty-three_Stations_of_the_T%C5%8Dkaid%C5%8D%22_MET_DP109333.jpg",
+        "rightsSource": "https://www.metmuseum.org/hubs/open-access",
+        "url": "/artworks/01-02_hiroshige_kanbara.webp",
+        "license": "CC0 · The Met Open Access",
+        "credit": "The Metropolitan Museum of Art",
+        "rightsNote": "The Met Open Access · JP2492",
+        "thumbnailUrl": "/artworks/01-02_hiroshige_kanbara-thumb.webp"
+      }
+    },
+    {
+      "workId": "ART-0126",
+      "dateKey": "01-26",
+      "image": {
+        "status": "approved",
+        "source": "https://images.metmuseum.org/CRDImages/is/original/DP234075.jpg",
+        "rightsSource": "https://www.metmuseum.org/hubs/open-access",
+        "license": "CC0 · The Met Open Access",
+        "credit": "The Metropolitan Museum of Art · Bequest of Cora Timken Burnett, 1956",
+        "thumbnailUrl": "/artworks/01-26_the_elephant_clock_folio_from_the_book_of_kn-thumb.webp",
+        "url": "/artworks/01-26_the_elephant_clock_folio_from_the_book_of_kn.webp"
+      }
+    }
+  ]
+}
