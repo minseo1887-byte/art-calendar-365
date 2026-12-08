@@ -8,6 +8,17 @@ const approvals = new Set(['승인', '게시 승인', '공개 승인']);
 const imageApprovals = new Set(['승인', '웹 사용 승인', '웹 이용 승인']);
 const directImage = /^(?:\/artworks\/[^?#]+|https:\/\/[^?#]+)\.(?:png|jpe?g|webp|gif|avif)(?:\?[^#]*)?$/i;
 
+function officialUrl(...values) {
+  return values.find(value => {
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' && !url.username && !url.password;
+    } catch {
+      return false;
+    }
+  });
+}
+
 function tab(workbook, name, required) {
   const [headers, ...rows] = workbook[name] ?? [];
   if (!headers || required.some(field => !headers.includes(field))) {
@@ -33,8 +44,11 @@ export function importSheetContent(workbook, artworks, preview = false) {
   const manuscripts = byId(tab(workbook, '팝업 원고', ['작품 ID', '날짜키', '오늘의 시선(통합 도입)', '더 알아보기 본문(200~250자)', '창작 3단계']));
   const reviews = byId(tab(workbook, '검수 관리', ['작품 ID', '날짜키', '공개 승인', '이미지 웹 권리']));
   const imageRows = byId(tab(workbook, '이미지 관리', ['작품 ID', '날짜키', '웹 배포 경로/이미지 URL', '웹 이미지 이용 상태']));
+  const webRows = byId(tab(workbook, '웹연동_1월', ['작품 ID', '날짜키', '출처 바로가기',
+    '공식 작품 URL', '웹 표시 결정', '미디어 게시 플래그', '정적 이미지 경로']));
   const links = tab(workbook, '관련 작품', ['출발 작품 ID', '출발 날짜', '도착 작품 ID', '도착 날짜']);
   const works = [];
+  const media = [];
   const seen = new Set();
 
   for (const [workId, info] of base) {
@@ -46,9 +60,35 @@ export function importSheetContent(workbook, artworks, preview = false) {
     const manuscript = manuscripts.get(workId);
     const review = reviews.get(workId);
     const image = imageRows.get(workId);
-    if ([manuscript, review, image].some(row => row?.['날짜키'] !== dateKey)) {
+    const web = webRows.get(workId);
+    if ([manuscript, review, web].some(row => row?.['날짜키'] !== dateKey) ||
+        (image && image['날짜키'] !== dateKey)) {
       throw new Error(`작품 ID 또는 날짜 불일치: ${workId}`);
     }
+    const source = officialUrl(web['출처 바로가기'], web['공식 작품 URL'],
+      image?.['공식 작품 상세 URL'], info['공식 작품 정보 URL']);
+    const canShowImage = web['웹 표시 결정'] === '이미지 표시' &&
+      web['미디어 게시 플래그'] !== '게시 보류' &&
+      imageApprovals.has(review['이미지 웹 권리'].trim()) &&
+      imageApprovals.has(image?.['웹 이미지 이용 상태'].trim()) &&
+      directImage.test(image['웹 배포 경로/이미지 URL']) &&
+      web['정적 이미지 경로'] === image['웹 배포 경로/이미지 URL'] &&
+      officialUrl(image['이미지 파일 출처 URL(직접이미지, 확인 후)']) &&
+      directImage.test(image['이미지 파일 출처 URL(직접이미지, 확인 후)']) &&
+      officialUrl(image['이미지 라이선스·허락 근거 URL']) &&
+      image['사진가·크레딧']?.trim();
+    media.push({
+      dateKey, workId, officialUrl: source,
+      ...(canShowImage ? { image: {
+        status: 'approved',
+        license: image['웹 이미지 이용 상태'],
+        credit: image['사진가·크레딧'],
+        source: image['이미지 파일 출처 URL(직접이미지, 확인 후)'],
+        rightsSource: image['이미지 라이선스·허락 근거 URL'],
+        url: image['웹 배포 경로/이미지 URL'],
+        thumbnailUrl: directImage.test(image['웹 썸네일 URL'] ?? '') ? image['웹 썸네일 URL'] : null,
+      } } : {}),
+    });
     if (!preview && !approvals.has(review['공개 승인'].trim())) continue;
 
     const text = manuscript['더 알아보기 본문(200~250자)'];
@@ -72,13 +112,6 @@ export function importSheetContent(workbook, artworks, preview = false) {
       return { dateKey: target, label: row['연결 주제'], text: row['감상 연계 문장'] };
     });
 
-    const canShowImage = imageApprovals.has(review['이미지 웹 권리'].trim()) &&
-      imageApprovals.has(image['웹 이미지 이용 상태'].trim()) &&
-      directImage.test(image['웹 배포 경로/이미지 URL']) &&
-      /^https:\/\//i.test(image['이미지 파일 출처 URL(직접이미지, 확인 후)'] ?? '') &&
-      directImage.test(image['이미지 파일 출처 URL(직접이미지, 확인 후)']) &&
-      /^https:\/\//i.test(image['이미지 라이선스·허락 근거 URL'] ?? '') &&
-      image['사진가·크레딧']?.trim();
     works.push({
       dateKey, workId,
       intro: manuscript['오늘의 시선(통합 도입)'],
@@ -86,26 +119,17 @@ export function importSheetContent(workbook, artworks, preview = false) {
         artist: info['작가·제작자'], title: info['작품명'], originalTitle: info['원어명'],
         productionLabel: info['제작 시기 표시'], medium: info['분야·매체'], materials: info['재료·기법'],
         region: info['지역·문화권'], historicalPeriod: info['역사적 시대(선택)'], movement: info['미술사조(선택)'],
-        source: info['공식 작품 정보 URL'],
+        source,
       },
       viewKeywords,
       moreInfo: { title: manuscript['더 알아보기 제목'], text },
       reflection: { question: manuscript['감상 더하기 질문'] },
       creativeIdea: { title: manuscript['창작 아이디어 제목'], steps },
       relatedArtworks,
-      image: canShowImage ? {
-        status: 'approved',
-        license: image['웹 이미지 이용 상태'],
-        credit: image['사진가·크레딧'],
-        source: image['이미지 파일 출처 URL(직접이미지, 확인 후)'],
-        rightsSource: image['이미지 라이선스·허락 근거 URL'],
-        url: image['웹 배포 경로/이미지 URL'],
-        thumbnailUrl: directImage.test(image['웹 썸네일 URL'] ?? '') ? image['웹 썸네일 URL'] : null,
-      } : { status: 'unverified', rightsNote: '이미지 권리 확인 전' },
     });
   }
   if (seen.size !== allowed.size) throw new Error('1월 31개의 작품 ID와 날짜키를 모두 확인하세요.');
-  return { schemaVersion: 1, channel: preview ? 'review' : 'approved', works };
+  return { schemaVersion: 1, channel: preview ? 'review' : 'approved', works, media };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

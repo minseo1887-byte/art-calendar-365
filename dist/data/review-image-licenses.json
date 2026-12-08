@@ -2,6 +2,19 @@
   "schemaVersion": 1,
   "works": [
     {
+      "workId": "ART-0101",
+      "dateKey": "01-01",
+      "image": {
+        "status": "approved",
+        "license": "Public Domain Mark 1.0",
+        "credit": "윤두서 · 공유마당 제공 도판, Wikimedia Commons 보관본",
+        "source": "https://commons.wikimedia.org/wiki/File:Yun_Du-seo.jpg",
+        "rightsSource": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "url": "/artworks/01-01_yun-du-seo.webp",
+        "thumbnailUrl": "/artworks/01-01_yun-du-seo-thumb.webp"
+      }
+    },
+    {
       "workId": "ART-0102",
       "dateKey": "01-02",
       "image": {
@@ -13,6 +26,45 @@
         "credit": "The Metropolitan Museum of Art",
         "rightsNote": "The Met Open Access · JP2492",
         "thumbnailUrl": "/artworks/01-02_hiroshige_kanbara-thumb.webp"
+      }
+    },
+    {
+      "workId": "ART-0105",
+      "dateKey": "01-05",
+      "image": {
+        "status": "approved",
+        "source": "https://www.museum.go.kr/relic_image/PS01001001/duk000/2017/0511094031924/duk000648-00-00.jpg",
+        "rightsSource": "https://www.kogl.or.kr/info/licenseType1.do",
+        "license": "공공누리 제1유형",
+        "credit": "국립중앙박물관 · 청자 오리 모양 연적(덕수648) · 크기 조정",
+        "url": "/artworks/01-05_celadon-duck.webp",
+        "thumbnailUrl": "/artworks/01-05_celadon-duck-thumb.webp"
+      }
+    },
+    {
+      "workId": "ART-0108",
+      "dateKey": "01-08",
+      "image": {
+        "status": "approved",
+        "source": "https://www.museum.go.kr/relic_image/PS01001001/ssu003/2018/0510150521586/ssu003550-000-019.jpg",
+        "rightsSource": "https://www.kogl.or.kr/info/licenseType1.do",
+        "license": "공공누리 제1유형",
+        "credit": "국립중앙박물관 · 전 신사임당필 초충도(신수3550), 첫 번째 도판 · 크기 조정",
+        "url": "/artworks/01-08_plants-and-insects.webp",
+        "thumbnailUrl": "/artworks/01-08_plants-and-insects-thumb.webp"
+      }
+    },
+    {
+      "workId": "ART-0109",
+      "dateKey": "01-09",
+      "image": {
+        "status": "approved",
+        "source": "https://api.nga.gov/iiif/a405d06a-f9b5-4ef9-9509-d27b4ac89bce/full/full/0/default.jpg?attachment_filename=the_rhinoceros_1964.8.697.jpg",
+        "rightsSource": "https://www.nga.gov/artworks/47903-rhinoceros",
+        "license": "Public Domain · NGA Open Access",
+        "credit": "National Gallery of Art · Rosenwald Collection · 1964.8.697",
+        "url": "/artworks/01-09_rhinoceros.webp",
+        "thumbnailUrl": "/artworks/01-09_rhinoceros-thumb.webp"
       }
     },
     {

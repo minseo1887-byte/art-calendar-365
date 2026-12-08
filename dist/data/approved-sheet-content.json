@@ -1,5 +1,162 @@
 {
   "schemaVersion": 1,
   "channel": "approved",
-  "works": []
+  "works": [],
+  "media": [
+    {
+      "dateKey": "01-01",
+      "workId": "ART-0101",
+      "officialUrl": "https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?menuNo=200018&wrtSn=13216991"
+    },
+    {
+      "dateKey": "01-02",
+      "workId": "ART-0102",
+      "officialUrl": "https://www.metmuseum.org/art/collection/search/56915"
+    },
+    {
+      "dateKey": "01-03",
+      "workId": "ART-0103",
+      "officialUrl": "https://www.centrepompidou.fr/fr/ressources/oeuvre/cAnpg6p"
+    },
+    {
+      "dateKey": "01-04",
+      "workId": "ART-0104",
+      "officialUrl": "https://collection.qagoma.qld.gov.au/objects/18336"
+    },
+    {
+      "dateKey": "01-05",
+      "workId": "ART-0105",
+      "officialUrl": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=6952&schM=view&searchId=search"
+    },
+    {
+      "dateKey": "01-06",
+      "workId": "ART-0106",
+      "officialUrl": "https://www.loc.gov/item/97502309/"
+    },
+    {
+      "dateKey": "01-07",
+      "workId": "ART-0107",
+      "officialUrl": "https://www.moma.org/slideshows/14/228"
+    },
+    {
+      "dateKey": "01-08",
+      "workId": "ART-0108",
+      "officialUrl": "https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=2061&schM=view&searchId=search"
+    },
+    {
+      "dateKey": "01-09",
+      "workId": "ART-0109",
+      "officialUrl": "https://www.nga.gov/artworks/47903-rhinoceros"
+    },
+    {
+      "dateKey": "01-10",
+      "workId": "ART-0110",
+      "officialUrl": "https://www.britishmuseum.org/collection/object/E_Af1939-34-1"
+    },
+    {
+      "dateKey": "01-11",
+      "workId": "ART-0111",
+      "officialUrl": "https://www.mmca.go.kr/collections/collectionsDetailPage.do?wrkinfoSeqno=10037"
+    },
+    {
+      "dateKey": "01-12",
+      "workId": "ART-0112",
+      "officialUrl": "https://buffaloakg.org/artworks/k19568-orange-and-yellow"
+    },
+    {
+      "dateKey": "01-13",
+      "workId": "ART-0113",
+      "officialUrl": "https://www.hamburger-kunsthalle.de/en/news/wanderer-above-sea-fog-caspar-david-friedrich"
+    },
+    {
+      "dateKey": "01-14",
+      "workId": "ART-0114",
+      "officialUrl": "https://www.kogl.or.kr/recommend/recommendDivView.do?recommendIdx=67323&division=img"
+    },
+    {
+      "dateKey": "01-15",
+      "workId": "ART-0115",
+      "officialUrl": "https://www.tate.org.uk/art/artworks/calle-the-hotel-room-28-p78301"
+    },
+    {
+      "dateKey": "01-16",
+      "workId": "ART-0116",
+      "officialUrl": "https://www.guggenheim.org/artwork/5221"
+    },
+    {
+      "dateKey": "01-17",
+      "workId": "ART-0117",
+      "officialUrl": "https://www.gallerieaccademia.it/opera/studio-di-proporzioni-del-corpo-noto-come-uomo-vitruviano/"
+    },
+    {
+      "dateKey": "01-18",
+      "workId": "ART-0118",
+      "officialUrl": "https://vimeo.com/21394727"
+    },
+    {
+      "dateKey": "01-19",
+      "workId": "ART-0119",
+      "officialUrl": "https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring/"
+    },
+    {
+      "dateKey": "01-20",
+      "workId": "ART-0120",
+      "officialUrl": "https://www.mmca.go.kr/collections/collectionsDetailPage.do?artistnm=%EC%9E%A5%EC%9A%B1%EC%A7%84&wrkinfoSeqno=17965"
+    },
+    {
+      "dateKey": "01-21",
+      "workId": "ART-0121",
+      "officialUrl": "https://www.brooklynmuseum.org/objects/169803"
+    },
+    {
+      "dateKey": "01-22",
+      "workId": "ART-0122",
+      "officialUrl": "https://www.leeumhoam.org/hoam/program/1493?params=Y"
+    },
+    {
+      "dateKey": "01-23",
+      "workId": "ART-0123",
+      "officialUrl": "https://www.munch.no/en/object/PE.M.00326"
+    },
+    {
+      "dateKey": "01-24",
+      "workId": "ART-0124",
+      "officialUrl": "https://en.bontemuseum.com/faq"
+    },
+    {
+      "dateKey": "01-25",
+      "workId": "ART-0125",
+      "officialUrl": "https://mmca.go.kr/collections/collectionsDetailPage.do?menuId=0000000000&wrkinfoSeqno=9935&artistnm=%EA%B9%80%EA%B8%B0%EC%B0%BD%20a"
+    },
+    {
+      "dateKey": "01-26",
+      "workId": "ART-0126",
+      "officialUrl": "https://www.metmuseum.org/art/collection/search/451402"
+    },
+    {
+      "dateKey": "01-27",
+      "workId": "ART-0127",
+      "officialUrl": "https://archeologie.culture.gouv.fr/lascaux/en/mediatheque/kuh-der-decke"
+    },
+    {
+      "dateKey": "01-28",
+      "workId": "ART-0128",
+      "officialUrl": "https://www.nga.gov/artworks/55819-number-1-1950-lavender-mist"
+    },
+    {
+      "dateKey": "01-29",
+      "workId": "ART-0129",
+      "officialUrl": "https://gyeongju.museum.go.kr/kor/html/sub04/0403.html?mode=V&no=5052"
+    },
+    {
+      "dateKey": "01-30",
+      "workId": "ART-0130",
+      "officialUrl": "https://elanatsui.art/exhibitions/el-anatsui-triumphant-scale-2"
+    },
+    {
+      "dateKey": "01-31",
+      "workId": "ART-0131",
+      "officialUrl": "https://www.moma.org/collection/works/78712"
+    }
+  ]
 }

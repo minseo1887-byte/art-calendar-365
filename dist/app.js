@@ -1,6 +1,6 @@
 import { mountImageViewer } from './image-viewer.mjs';
 import { adjacentDay, keyFor, monthLayout, seoulToday } from './calendar.mjs';
-import { adjacentResult, detailContent, mergeApprovedDetailContent, readDetailContent, reflectionLabels } from './detail-content.mjs';
+import { adjacentResult, detailContent, readDetailContent, reflectionLabels } from './detail-content.mjs';
 import { installDetailWindow } from './detail-window.mjs';
 import { displayMetadata } from './work-metadata.mjs';
 import { indexWorks, matches, optionsFor } from './search.mjs';
@@ -34,6 +34,7 @@ let searchByDate = new Map();
 let mode = 'calendar';
 let productionDates = {};
 let detailDrafts = new Map();
+const sheetMedia = new Map();
 let resultKeys = [];
 let detailResultKeys = null;
 let detailSearchScope = '';
@@ -265,9 +266,9 @@ function makeTile(key, work, dateLabel) {
   const copy = element('span', 'tile-copy');
   copy.append(element('span', 'tile-title', work?.title || '준비 중'));
   if (work) copy.append(element('span', 'tile-artist', work.artist));
-  const image = work && (detailDrafts.get(key)?.image ?? work.image);
+  const image = work && (sheetMedia.get(key)?.image ?? detailDrafts.get(key)?.image ?? work.image);
   const thumbnail = image?.thumbnailUrl ? { ...image, url: image.thumbnailUrl } : null;
-  const cardImage = work && { ...work, image: thumbnail ?? (image === work.image ? work.image : null) };
+  const cardImage = work && { ...work, image: thumbnail ?? (image === work.image || sheetMedia.get(key)?.image === image ? image : null) };
   tile.append(element('span', 'day', dateLabel), picture(cardImage), copy);
   tile.addEventListener('click', () => openDay(key, tile));
   return tile;
@@ -371,14 +372,16 @@ function openDay(key, trigger) {
     if (intro) addLink(intro, work.dateSource, '날짜 근거 ↗');
     const visual = element('div', 'detail-visual');
     const rights = element('div', 'rights');
-    const image = content.image ?? work.image;
+    const media = sheetMedia.get(key);
+    const image = media?.image ?? content.image ?? work.image;
     rights.append(element('p', '', image.rightsNote));
     if (approvedImage(image)) {
       rights.replaceChildren(element('p', '', [image.credit, image.license].join(' · ')));
       addLink(rights, image.source, '이미지 출처 ↗');
     }
     addLink(rights, image.rightsSource, '이용 권리 근거 ↗');
-    addLink(rights, content.artworkInfo?.source || work.workSource, '작품 정보 출처 ↗');
+    const source = media?.officialUrl || content.artworkInfo?.source || work.workSource;
+    addLink(rights, source, approvedImage(image) ? '작품 정보 출처 ↗' : '공식 작품 페이지에서 보기 ↗');
     const displayTitle = content.artworkInfo?.title || work.title;
     visual.append(picture({ ...work, title: displayTitle, image }, true), rights);
 
@@ -575,16 +578,38 @@ try {
   library = catalog;
   workTopics = topics.works ?? {};
   productionDates = production;
-  detailDrafts = mergeApprovedDetailContent(detailData, approvedSheetData);
+  detailDrafts = readDetailContent(detailData);
+  const previewData = document.getElementById('owner-review-content');
+  const sheet = previewData ? JSON.parse(previewData.textContent) : approvedSheetData;
+  const matchesWork = record => library.get(record.dateKey) &&
+    record.workId === `ART-${record.dateKey.replace('-', '')}`;
+  const sheetWorks = new Map();
+  if (sheet.schemaVersion === 1 && sheet.channel === (previewData ? 'review' : 'approved')) {
+    for (const record of readDetailContent(sheet).values()) {
+      if (!matchesWork(record)) continue;
+      detailDrafts.set(record.dateKey, record);
+      sheetWorks.set(record.dateKey, record.artworkInfo);
+    }
+    for (const record of sheet.media ?? []) {
+      if (matchesWork(record)) sheetMedia.set(record.dateKey, record);
+    }
+  }
   if (reviewImages.schemaVersion === 1) {
     for (const record of reviewImages.works ?? []) {
-      const work = library.get(record.dateKey);
-      if (work && record.workId === `ART-${work.id.replace('-', '')}` && approvedImage(record.image)) {
-        const draft = detailDrafts.get(record.dateKey);
-        detailDrafts.set(record.dateKey, { ...draft, image: record.image });
+      if (matchesWork(record) && approvedImage(record.image)) {
+        sheetMedia.set(record.dateKey, { ...sheetMedia.get(record.dateKey), image: record.image });
       }
     }
   }
+  const withLatestTitle = work => {
+    const info = work && sheetWorks.get(work.id);
+    return info ? { ...work, artist: info.artist || work.artist, title: info.title || work.title } : work;
+  };
+  library = {
+    ...catalog,
+    get: key => withLatestTitle(catalog.get(key)),
+    all: () => catalog.all().map(withLatestTitle),
+  };
   searchIndex = indexWorks(library.all(), aliases, workTopics, productionDates);
   searchByDate = new Map(searchIndex.map(entry => [entry.work.id, entry]));
   for (const [field, control] of Object.entries(filters)) {

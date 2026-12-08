@@ -16,9 +16,12 @@ Netlify의 빌드 명령은 비워 두고 게시 디렉터리를 `dist`로 설�
 
 ## Google Sheets 원고 갱신
 
-`scripts/import-sheet-content.mjs`는 다섯 탭의 표시값을 작품 ID와 날짜키로 연결합니다.
+`scripts/import-sheet-content.mjs`는 작품 기본 정보·팝업 원고·이미지 관리·검수 관리·관련 작품·웹연동_1월 탭의 표시값을 작품 ID와 날짜키로 연결합니다.
 원본 내보내기와 미승인 원고는 소유자 전용 환경에 보관합니다. 공개 승인된
-원고만 아래 명령으로 사이트의 공개 데이터에 반영합니다.
+원고만 아래 명령으로 사이트의 공개 데이터에 반영합니다. 같은 JSON의
+`media`에는 작품 페이지 링크와 별도 이용 승인 조건을 충족한 이미지 정보가 들어갑니다.
+원고의 공개 승인 여부는 `works`에만 적용됩니다. 검수용 결과는 `--preview`를
+붙여 저장소 밖으로 출력하고, 검수본을 공개용 `dist/`에 넣지 않습니다.
 
 ```sh
 node scripts/import-sheet-content.mjs /path/to/sheets.json dist/data/approved-sheet-content.json
